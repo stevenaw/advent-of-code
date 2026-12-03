@@ -1,4 +1,6 @@
-﻿namespace AdventOfCode
+﻿using System.Numerics;
+
+namespace AdventOfCode
 {
     public static class EnumerableExtensions
     {
@@ -60,6 +62,24 @@
             }
 
             input = input[..writeIdx];
+        }
+        public static T MultiplyAll<T>(this IEnumerable<T> source)
+            where T : notnull, IMultiplyOperators<T, T, T>
+        {
+            var enumerator = source.GetEnumerator();
+            T product = default!;
+
+            if (enumerator.MoveNext())
+            {
+                product = enumerator.Current;
+
+                while (enumerator.MoveNext())
+                {
+                    product *= enumerator.Current;
+                }
+            }
+
+            return product;
         }
     }
 }

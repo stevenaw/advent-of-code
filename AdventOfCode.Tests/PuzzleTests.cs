@@ -6,10 +6,10 @@ using TestCaseData = AdventOfCode.Tests.AocTestCaseData;
 namespace AdventOfCode.Tests
 {
     [TestFixture]
-    public class PuzzleTests
+    public static class PuzzleTests
     {
         [TestCaseSource(nameof(GetTestCases))]
-        public TResult VerifyResults<TResult>(int year, int day, int puzzleNumber)
+        public static TResult VerifyResults<TResult>(int year, int day, int puzzleNumber)
             => AdventPuzzle.Solve<TResult>(year, day, puzzleNumber);
 
         public static IEnumerable<NUnit.Framework.TestCaseData> GetTestCases()
@@ -164,6 +164,9 @@ namespace AdventOfCode.Tests
             yield return new TestCaseData(2025, 8, 1).SetExpectedResult(66640);
             yield return new TestCaseData(2025, 8, 2).SetExpectedResult(78894156);
             yield return new TestCaseData(2025, 9, 1).SetExpectedResult(4755064176);
+
+            yield return new TestCaseData(2026, 1, 1).SetExpectedResult(112105312);
+            yield return new TestCaseData(2026, 1, 2).SetExpectedResult(142554384);
         }
     }
 }
