@@ -167,6 +167,8 @@ namespace AdventOfCode.Tests
 
             yield return new TestCaseData(2026, 1, 1).SetExpectedResult(112105312);
             yield return new TestCaseData(2026, 1, 2).SetExpectedResult(142554384);
+            yield return new TestCaseData(2026, 2, 1).SetExpectedResult(3865);
+            yield return new TestCaseData(2026, 2, 2).SetExpectedResult(6271);
         }
     }
 }
