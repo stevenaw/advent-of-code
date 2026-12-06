@@ -9,7 +9,7 @@
             int width = 0;
             int height = 0;
 
-            var rowMajorForest = new Dictionary<int, Tree>();
+            var rowMajorForest = new HashSet<int>();
             var forest = new List<Tree>();
 
             var count = 0;
@@ -28,7 +28,7 @@
                         var tree = new Tree(height, i);
 
                         forest.Add(tree);
-                        rowMajorForest.Add(height * width + i, tree);
+                        rowMajorForest.Add(height * width + i);
                     }
                 }
 
@@ -51,14 +51,14 @@
 
                         var expectedRow = tree2.Row + diffX;
                         var expectedCol = tree2.Col - diffY;
-                        if (!ValidRowAndColumn(expectedRow, expectedCol) || !rowMajorForest.ContainsKey(expectedRow * width + expectedCol))
+                        if (!ValidRowAndColumn(expectedRow, expectedCol) || !rowMajorForest.Contains(expectedRow * width + expectedCol))
                         {
                             continue;
                         }
 
                         expectedRow = tree.Row + diffX;
                         expectedCol = tree.Col - diffY;
-                        if (!ValidRowAndColumn(expectedRow, expectedCol) || !rowMajorForest.ContainsKey(expectedRow * width + expectedCol))
+                        if (!ValidRowAndColumn(expectedRow, expectedCol) || !rowMajorForest.Contains(expectedRow * width + expectedCol))
                         {
                             continue;
                         }
